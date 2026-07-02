@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hive & Harvest Collective — Urban Beekeeping, Bhopal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Karla:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1611;
+    --amber:#E8A33D;
+    --gold:#F4C566;
+    --sage:#5C7A5C;
+    --cream:#FAF3E4;
+    --rust:#8B4226;
+    --line: rgba(27,22,17,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--rust); display:inline-block;}
+  ::selection{background:var(--amber); color:var(--ink);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,243,228,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem;
+  }
+  .logo svg{width:30px; height:30px;}
+  .navlinks{display:flex; gap:34px; font-size:0.92rem; font-weight:500;}
+  .navlinks a{position:relative; padding:4px 0;}
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--rust); transition:width 0.25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navcta{
+    background:var(--ink); color:var(--cream); padding:10px 20px;
+    border-radius:2px; font-size:0.88rem; font-weight:600;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .navcta:hover{background:var(--rust);}
+  @media(max-width:820px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:110px 32px 90px;
+    overflow:hidden;
+  }
+  .hexfield{
+    position:absolute; inset:0; z-index:0; opacity:0.55;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1; max-width:1180px; margin:0 auto;}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 5rem);
+    line-height:1.02;
+    max-width:920px;
+    margin:22px 0 26px;
+  }
+  .hero h1 .accent{color:var(--rust); font-style:italic; font-weight:500;}
+  .hero p.lede{
+    max-width:560px; font-size:1.14rem; color:#3a332a;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    padding:15px 26px; font-weight:700; font-size:0.95rem;
+    border-radius:2px; display:inline-flex; align-items:center; gap:8px;
+    border:1.5px solid var(--ink); transition:all 0.2s ease;
+  }
+  .btn-solid{background:var(--ink); color:var(--cream);}
+  .btn-solid:hover{background:var(--rust); border-color:var(--rust);}
+  .btn-outline{background:transparent; color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:var(--cream);}
+
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1px; background:var(--line);
+    margin-top:78px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .hero-stats div{background:var(--cream); padding:22px 6px 6px;}
+  .hero-stats .num{
+    font-family:'Fraunces', serif; font-weight:600; font-size:2.1rem; color:var(--rust);
+  }
+  .hero-stats .lbl{font-size:0.78rem; color:#5a4f42; margin-top:2px;}
+  @media(max-width:700px){ .hero-stats{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:100px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem); margin-top:14px;}
+
+  /* ---------- ABOUT ---------- */
+  #about{background:var(--ink); color:var(--cream);}
+  #about .eyebrow{color:var(--gold);}
+  #about .grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:70px; align-items:start;
+  }
+  #about p{color:#d9d0bf; font-size:1.04rem; margin-bottom:18px; max-width:520px;}
+  .quote{
+    border-left:3px solid var(--amber); padding-left:22px; margin-top:34px;
+    font-family:'Fraunces', serif; font-style:italic; font-size:1.25rem; color:var(--gold);
+    max-width:480px;
+  }
+  .quote span{display:block; font-family:'JetBrains Mono', monospace; font-style:normal;
+    font-size:0.75rem; color:#a89a80; margin-top:12px; letter-spacing:0.05em;}
+  .timeline{border-left:1px solid rgba(250,243,228,0.22); padding-left:28px; display:flex; flex-direction:column; gap:30px;}
+  .timeline .yr{font-family:'JetBrains Mono', monospace; color:var(--amber); font-size:0.85rem;}
+  .timeline .ev{font-size:1rem; color:#efe8d8; margin-top:4px;}
+  @media(max-width:860px){ #about .grid{grid-template-columns:1fr;} }
+
+  /* ---------- PROGRAMS / HONEYCOMB ---------- */
+  #programs .section-head{margin-left:auto; margin-right:auto; text-align:center;}
+  .comb{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px; max-width:980px; margin:0 auto;
+  }
+  .cell{
+    width:270px; min-height:280px;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    background:var(--gold);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    padding:50px 30px;
+    transition:transform 0.35s ease, background 0.35s ease;
+  }
+  .cell:nth-child(2n){background:var(--amber); margin-top:60px;}
+  .cell:nth-child(3n){background:#efc27a;}
+  .cell:hover{transform:translateY(-10px); background:var(--rust); color:var(--cream);}
+  .cell .num{font-family:'JetBrains Mono', monospace; font-size:0.75rem; opacity:0.65; margin-bottom:10px;}
+  .cell h3{font-size:1.18rem; margin-bottom:10px;}
+  .cell p{font-size:0.9rem; color:#3a2f1f;}
+  .cell:hover p{color:#f1e3cf;}
+  @media(max-width:640px){
+    .cell{width:100%; clip-path:none; border-radius:10px; min-height:auto; padding:32px 26px;}
+    .cell:nth-child(2n){margin-top:0;}
+  }
+
+  /* ---------- IMPACT ---------- */
+  #impact{background:var(--sage); color:var(--cream);}
+  #impact .eyebrow{color:var(--gold);}
+  .impact-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-top:40px;
+  }
+  .impact-grid .big{font-family:'Fraunces', serif; font-size:3.4rem; font-weight:600;}
+  .impact-grid .cap{font-size:0.9rem; color:#e4ecdf; margin-top:6px;}
+  @media(max-width:820px){ .impact-grid{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- INVOLVE / CONTACT ---------- */
+  #contact{padding-bottom:110px;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px;}
+  .ways{display:flex; flex-direction:column; gap:22px; margin-top:34px;}
+  .way{
+    border:1px solid var(--line); padding:22px 24px; border-radius:4px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .way h4{font-size:1.02rem; margin-bottom:4px;}
+  .way p{font-size:0.87rem; color:#6b5f4e;}
+  .way .arrow{font-family:'JetBrains Mono', monospace; font-size:1.3rem; color:var(--rust);}
+
+  form{display:flex; flex-direction:column; gap:16px;}
+  label{font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#5a4f42;}
+  input, textarea{
+    padding:14px 16px; border:1px solid var(--line); background:transparent;
+    font-family:'Karla', sans-serif; font-size:0.98rem; color:var(--ink); border-radius:3px;
+  }
+  input:focus, textarea:focus{outline:2px solid var(--rust); outline-offset:1px;}
+  textarea{resize:vertical; min-height:110px;}
+  .submit-btn{align-self:flex-start; margin-top:6px; cursor:pointer; font-family:'JetBrains Mono', monospace;}
+  @media(max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink); color:#cfc4ae; padding:50px 0 30px;
+    font-size:0.85rem;
+  }
+  .foot-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; padding-bottom:34px; border-bottom:1px solid rgba(255,255,255,0.1);}
+  .foot-cols{display:flex; gap:70px; flex-wrap:wrap;}
+  .foot-cols h5{font-family:'JetBrains Mono', monospace; font-size:0.72rem; text-transform:uppercase; color:var(--gold); margin-bottom:12px; letter-spacing:0.08em;}
+  .foot-cols a, .foot-cols div{display:block; margin-bottom:8px; color:#cfc4ae;}
+  .foot-cols a:hover{color:var(--gold);}
+  .foot-bottom{display:flex; justify-content:space-between; padding-top:24px; flex-wrap:wrap; gap:10px; color:#8a7f6a;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.show{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none"><polygon points="20,3 34,11.5 34,28.5 20,37 6,28.5 6,11.5" fill="#8B4226"/><polygon points="20,10 28,14.5 28,23.5 20,28 12,23.5 12,14.5" fill="#F4C566"/></svg>
+      Hive &amp; Harvest
+    </div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#impact">Impact</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="navcta">Adopt a Hive</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hexfield" viewBox="0 0 1180 520" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <polygon id="hx" points="30,0 90,0 120,52 90,104 30,104 0,52" fill="none" stroke="#8B4226" stroke-width="1" opacity="0.35"/>
+    </defs>
+    <use href="#hx" x="820" y="-20"/>
+    <use href="#hx" x="940" y="30"/>
+    <use href="#hx" x="1030" y="130"/>
+    <use href="#hx" x="900" y="180"/>
+    <use href="#hx" x="1000" y="330"/>
+    <use href="#hx" x="1080" y="40"/>
+    <use href="#hx" x="820" y="260"/>
+    <use href="#hx" x="750" y="80"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="eyebrow">Urban Beekeeping Collective · Bhopal, India</span>
+    <h1>We're turning Bhopal's<br>rooftops into <span class="accent">bee habitat.</span></h1>
+    <p class="lede">Hive & Harvest installs and tends rooftop apiaries across the city, teaches pollinator ecology in schools, and channels every jar of honey sold straight back into native bee conservation.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-solid">Adopt a hive →</a>
+      <a href="#programs" class="btn btn-outline">See our programs</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">118</div><div class="lbl">rooftop hives installed</div></div>
+      <div><div class="num">34</div><div class="lbl">schools running our curriculum</div></div>
+      <div><div class="num">2,600 kg</div><div class="lbl">raw honey harvested since 2021</div></div>
+      <div><div class="num">7</div><div class="lbl">native bee species under study</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>Started on one terrace with two borrowed hive boxes.</h2>
+      <p>In 2021, three biology graduates and a retired beekeeper began housing Indian rock bee (<em>Apis cerana indica</em>) colonies on a single terrace in Shahpura. The goal was simple: prove that a dense, concrete city could still hold room for pollinators — and that the people living there could benefit directly from it.</p>
+      <p>Today we manage apiaries across housing societies, school campuses, and municipal parks, and we train the residents who host them to read a hive the way you'd read a room.</p>
+      <div class="quote">"A healthy hive tells you the health of everything within three kilometres of it — the water, the flowers, the air."
+        <span>— FOUNDING BEEKEEPER, HIVE &amp; HARVEST</span>
+      </div>
+    </div>
+    <div class="reveal timeline">
+      <div><div class="yr">2021</div><div class="ev">First two rooftop colonies established in Shahpura, Bhopal.</div></div>
+      <div><div class="yr">2022</div><div class="ev">Launched the school pollinator-education curriculum with 6 pilot schools.</div></div>
+      <div><div class="yr">2023</div><div class="ev">Crossed 50 active hives; began native stingless-bee (Meliponini) research plots.</div></div>
+      <div><div class="yr">2024</div><div class="ev">Opened the community honey house for shared extraction and bottling.</div></div>
+      <div><div class="yr">2026</div><div class="ev">118 hives, 34 schools, and a waitlist of 40+ rooftops across the city.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Four ways we work, all rooted in the same hive.</h2>
+    </div>
+    <div class="comb">
+      <div class="cell reveal">
+        <div class="num">01 / apiary</div>
+        <h3>Rooftop Apiary Setup</h3>
+        <p>We install, insure, and monitor hive boxes on homes and offices, and train one household member as the on-site steward.</p>
+      </div>
+      <div class="cell reveal">
+        <div class="num">02 / classroom</div>
+        <h3>School Pollinator Program</h3>
+        <p>A 10-week curriculum pairing an observation hive with lessons on pollination, food systems, and native species.</p>
+      </div>
+      <div class="cell reveal">
+        <div class="num">03 / harvest</div>
+        <h3>Community Honey House</h3>
+        <p>Shared extraction equipment and cold-storage so host families can harvest, bottle, and sell their own honey.</p>
+      </div>
+      <div class="cell reveal">
+        <div class="num">04 / research</div>
+        <h3>Native Bee Conservation</h3>
+        <p>Field surveys and nesting-site protection for stingless bees and other wild pollinators native to the Malwa plateau.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="wrap">
+    <span class="eyebrow">Since 2021</span>
+    <h2 style="margin-top:14px; max-width:600px;">Small hives, measured carefully, add up.</h2>
+    <div class="impact-grid">
+      <div class="reveal"><div class="big">118</div><div class="cap">hives across 41 sites</div></div>
+      <div class="reveal"><div class="big">2.6t</div><div class="cap">raw honey harvested</div></div>
+      <div class="reveal"><div class="big">2,900</div><div class="cap">students taught directly</div></div>
+      <div class="reveal"><div class="big">₹18L</div><div class="cap">paid to host families for honey</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Get involved</span>
+      <h2 style="margin-top:14px;">Three ways to help a hive thrive.</h2>
+      <div class="ways">
+        <div class="way">
+          <div><h4>Adopt a hive</h4><p>Fund one rooftop colony for a year, hive box included.</p></div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="way">
+          <div><h4>Host on your roof</h4><p>Homes and offices with 2+ hours of morning sun can apply.</p></div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="way">
+          <div><h4>Volunteer with us</h4><p>Weekend hive checks, honey bottling, and school visits.</p></div>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Say hello</span>
+      <h2 style="margin-top:14px; margin-bottom:26px;">Tell us what you'd like to do.</h2>
+      <form onsubmit="event.preventDefault(); this.querySelector('.submit-btn').textContent='Message sent ✓';">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label for="msg">Message</label>
+          <textarea id="msg" placeholder="I'd like to host a hive on my terrace in Kolar..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-solid submit-btn">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="logo" style="color:var(--cream);">
+        <svg viewBox="0 0 40 40" fill="none"><polygon points="20,3 34,11.5 34,28.5 20,37 6,28.5 6,11.5" fill="#F4C566"/><polygon points="20,10 28,14.5 28,23.5 20,28 12,23.5 12,14.5" fill="#1B1611"/></svg>
+        Hive &amp; Harvest
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h5>Visit</h5>
+          <div>Community Honey House</div>
+          <div>Shahpura, Bhopal, MP 462016</div>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <a href="mailto:hello@hiveandharvest.org">hello@hiveandharvest.org</a>
+          <a href="tel:+911234567890">+91 12345 67890</a>
+        </div>
+        <div>
+          <h5>Follow</h5>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Hive & Harvest Collective. A registered community trust.</div>
+      <div>Built for Task 3 — AI Website Generation</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
